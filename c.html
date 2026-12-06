@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fdf8fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="بطاقتي">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="c-icon.png">
+<link rel="icon" href="c-icon.png">
+<title>بطاقة الولاء</title>
+<style>
+@font-face{font-family:M;font-weight:400;font-display:swap;src:url(c-ar400.woff2) format('woff2')}
+@font-face{font-family:M;font-weight:400;font-display:swap;src:url(c-la400.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:700;font-display:swap;src:url(c-ar700.woff2) format('woff2')}
+@font-face{font-family:M;font-weight:700;font-display:swap;src:url(c-la700.woff2) format('woff2');unicode-range:U+0000-00FF}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#fff}
+body{font-family:M,system-ui,sans-serif;color:#2a1024;background:linear-gradient(180deg,#fdf8fb 0,#fff 340px);min-height:100vh}
+a{color:inherit;text-decoration:none;cursor:pointer}
+.w{max-width:440px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));position:relative}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #f1e6ec}
+.hd img{height:42px;width:auto}.hd b{display:block;font-size:16px;color:#530c40}.hd small{font-size:12.5px;color:#8a7382}
+.pill{margin-inline-start:auto;background:#fbf0d4;color:#9a7417;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;white-space:nowrap}
+.ob{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;min-height:28px}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #dcfce7;flex:none}
+.ob.cl .dot{background:#ef4444;box-shadow:0 0 0 4px #fee2e2}
+.ob b{color:#15803d}.ob.cl b{color:#b91c1c}.obt{color:#8a7382}
+.map{margin-inline-start:auto;display:flex;align-items:center;gap:4px;color:#b4255a;font-weight:700;background:#fbf0f5;border-radius:20px;padding:4px 10px;flex:none}
+.ah{display:flex;align-items:center;gap:10px;margin-top:12px;background:linear-gradient(135deg,#530c40,#b4255a);color:#fff;border-radius:16px;padding:7px 8px 7px 12px}
+.ah i{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-style:normal;flex:none}
+.ah b{font-size:14px}.ah .go{margin-inline-start:auto;background:#fff;color:#530c40;font-weight:700;border-radius:12px;padding:6px 12px;font-size:14px}
+.ah .x{color:#fff;opacity:.7;font-size:20px;line-height:1;padding:0 4px}
+.hi{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}.hi b{font-size:24px;color:#530c40}.hi small{font-size:13px;color:#9a8792;letter-spacing:2px;direction:ltr}
+.ring{width:172px;height:172px;margin:8px auto 0;position:relative}.ring svg{width:100%;height:100%;overflow:visible}
+.arc{transition:stroke-dasharray 1.3s cubic-bezier(.2,.8,.2,1)}
+.rin{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center}.rin b{font-size:60px;line-height:1;color:#530c40}.rin span{font-size:14px;color:#9a8792}
+.left{text-align:center;margin:10px auto 0;font-size:16.5px;color:#4a3644;background:#fbf4f7;border-radius:30px;padding:8px 16px;width:fit-content}.left b{color:#b4255a}.left em{font-style:normal;color:#b8870f;font-weight:700}
+.rw{display:flex;gap:12px;align-items:center;margin-top:10px;background:linear-gradient(135deg,#fff7df,#fdeab4);border:1.5px solid #f2c33f;border-radius:18px;padding:9px 14px}.rw span{font-size:28px}.rw b{display:block;font-size:16.5px;color:#530c40}.rw small{font-size:13px;color:#6b5563}
+.qa{display:flex;gap:8px;margin-top:14px}.qa a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:1px solid #f1e6ec;border-radius:16px;padding:11px 4px;color:#530c40;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(83,12,64,.05)}
+.qa svg{color:#b4255a}.qa a.rf{background:#fff8e6;border-color:#f2d27a}.qa a.rf svg{color:#b8870f}.qa a:active{transform:scale(.97)}
+.meta{text-align:center;font-size:12.5px;color:#a8949f;margin-top:8px}
+.adsec{margin-top:16px}.adh{display:flex;justify-content:space-between;align-items:baseline}.adh b{font-size:16px;color:#530c40}.adh span{font-size:12px;color:#a8949f}
+.ads{display:flex;gap:10px;margin:8px -20px 0;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ads::-webkit-scrollbar{display:none}
+.ad{flex:0 0 78%;max-width:300px;min-height:124px;border-radius:18px;color:#fff;padding:11px 14px;position:relative;overflow:hidden;scroll-snap-align:center}
+.ad.one{flex-basis:100%;max-width:none}
+.ad b{display:block;font-size:19px;margin-top:2px;max-width:75%}.ad small{display:block;font-size:12.5px;opacity:.92;max-width:68%;line-height:1.45}
+.adt{display:inline-block;font-size:11px;font-weight:700;background:rgba(255,255,255,.2);border-radius:20px;padding:2px 9px}
+.adp{position:absolute;left:12px;bottom:10px;background:#fff;color:#530c40;font-weight:700;font-size:15px;border-radius:12px;padding:3px 10px}
+.ade{position:absolute;left:14px;top:10px;font-size:34px}
+.ad.img{padding:0;background:#f3ebf0}.ad.img img{width:100%;height:100%;object-fit:cover;display:block;min-height:124px}
+.ad.img .cap{position:absolute;inset:auto 0 0 0;padding:20px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.addots{display:flex;gap:5px;justify-content:center;margin-top:8px}.addots i{width:6px;height:6px;border-radius:6px;background:#e3d5dd;transition:all .25s}.addots i.on{width:18px;background:#b4255a}
+.wab{margin-top:16px;background:#25D366;color:#fff;border-radius:16px;padding:12px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;font-weight:700}
+.nums{display:flex;gap:8px;margin-top:8px}.nums a{flex:1;background:#f2fbf6;border-radius:12px;padding:7px 0;text-align:center;direction:ltr;color:#128c4a;font-weight:700;font-size:14px}
+.adr{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:10px;font-size:13px;color:#9a8792;text-align:center}.adr svg{color:#b4255a;flex:none}
+.dg{font-style:normal;display:inline-block;width:.62em;text-align:center}.sp{display:inline-block;width:.3em}
+.emp{text-align:center;margin-top:26px}.eic{width:88px;height:88px;margin:0 auto;border-radius:50%;background:#fbf0d4;color:#b8870f;display:grid;place-items:center}
+.emp b{display:block;font-size:22px;color:#530c40;margin-top:12px}.emp p{font-size:15px;color:#6b5563;margin-top:6px;line-height:1.7}
+.cn{margin:12px auto 0;width:fit-content;border:1.5px dashed #d9c6d1;border-radius:20px;padding:3px 14px;color:#9a8792;letter-spacing:2px;font-size:14px;direction:ltr}
+.btn{display:inline-block;margin-top:14px;background:#530c40;color:#fff;border-radius:14px;padding:9px 20px;font-weight:700}
+.sk{height:16px;border-radius:8px;background:linear-gradient(90deg,#f6eef2,#fbf6f8,#f6eef2);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}.conf i{position:absolute;top:-20px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.sheet{position:fixed;inset:0;background:rgba(30,8,24,.45);display:flex;align-items:flex-end;z-index:10}
+.sheet>div{background:#fff;width:100%;max-width:440px;margin:0 auto;border-radius:22px 22px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+.sheet b{display:block;font-size:18px;color:#530c40}.sheet ol{margin:12px 22px 0 0;line-height:2;font-size:15px;color:#4a3644}.sheet .btn{width:100%;text-align:center}
+.off{font-size:12px;color:#b8870f;text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="w" id="app">
+  <div class="hd"><div style="width:42px;height:42px;border-radius:12px;background:#f6eef2"></div><div style="flex:1"><div class="sk" style="width:60%"></div><div class="sk" style="width:35%;margin-top:6px;height:12px"></div></div></div>
+  <div class="sk" style="width:170px;height:170px;border-radius:50%;margin:40px auto 0"></div>
+</div>
+<script>
+(function () {
+  'use strict'
+  var API_KEY = 'AIzaSyDJYzJ9q71xKGIPMD2t7URFEEzLa3gb1_E'
+  var PROJECT = 'alwateen-lab'
+  var BASE = 'https://firestore.googleapis.com'
+  try {
+    var o = new URLSearchParams(location.search).get('fs')   // للاختبار فقط
+    if (o && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(o)) BASE = o
+  } catch (e) {}
+  var DOCS = BASE + '/v1/projects/' + PROJECT + '/databases/(default)/documents/results/'
+  var $app = document.getElementById('app')
+  var LS = { get: function (k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set: function (k, v) { try { localStorage.setItem(k, v) } catch (e) {} } }
+
+  // الرابط: c.html#<رمز المختبر>.<رمز البطاقة> — من الشاشة الرئيسيّة قد يضيع، فنحفظه
+  var m = (location.hash || '').match(/^#([A-Za-z0-9]{4,12})\.([A-Za-z0-9]{8,24})$/)
+  if (m) LS.set('osly_card', m[1] + '.' + m[2])
+  else { var sv = (LS.get('osly_card') || '').match(/^([A-Za-z0-9]{4,12})\.([A-Za-z0-9]{8,24})$/); if (sv) { m = sv; try { history.replaceState(null, '', '#' + sv[0]) } catch (e) {} } }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
+  function ic(p, s) { return '<svg viewBox="0 0 24 24" width="' + (s || 22) + '" height="' + (s || 22) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>' }
+  var PIN = '<path d="M12 21s7-7.6 7-12a7 7 0 0 0-14 0c0 4.4 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'
+  var GIFT = '<rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 .5 6-1.5S14 5 12 9"/>'
+  var ASK = '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 16.5v.01"/>'
+  var WA = '<svg viewBox="0 0 32 32" width="20" height="20"><path d="M16 4.5a11.5 11.5 0 0 0-9.9 17.3L4.6 27.4l5.8-1.5A11.5 11.5 0 1 0 16 4.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 10.4c.4-.5 1-.5 1.3 0l1.2 2.5c.1.4 0 .8-.3 1l-.8.8c.8 1.7 2.1 3 3.8 3.8l.8-.8c.3-.3.7-.4 1-.3l2.5 1.2c.5.2.5.9 0 1.3-.9.9-2.4 1.3-3.7.8-3-1.2-5.4-3.6-6.6-6.6-.5-1.3 0-2.8.8-3.7z" fill="currentColor"/></svg>'
+
+  async function getDoc(id) {
+    var ctrl = new AbortController(); var t = setTimeout(function () { ctrl.abort() }, 20000)
+    try {
+      var r = await fetch(DOCS + id + '?key=' + API_KEY, { cache: 'no-store', signal: ctrl.signal })
+      if (r.status === 404 || r.status === 403) return null
+      if (!r.ok) throw new Error('HTTP ' + r.status)
+      var j = await r.json()
+      return JSON.parse(j.fields.data.stringValue)
+    } finally { clearTimeout(t) }
+  }
+
+  /* ── الدوام ── */
+  var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
+  var MONTHS = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول']
+  function hm(s) { var a = String(s || '0:0').split(':'); return (+a[0] || 0) * 60 + (+a[1] || 0) }
+  function hourTxt(min) {
+    var h = Math.floor(min / 60), mm = min % 60, h12 = h % 12 || 12
+    var part = h < 12 ? 'الصبح' : h < 15 ? 'الظهر' : h < 17 ? 'العصر' : h < 20 ? 'المغرب' : 'بالليل'
+    return h12 + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' ' + part
+  }
+  function nowIn(tz) {
+    try {
+      var p = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date())
+      var g = function (t) { return (p.find(function (x) { return x.type === t }) || {}).value }
+      return { d: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')), m: (+g('hour') % 24) * 60 + (+g('minute')) }
+    } catch (e) { var n = new Date(); return { d: n.getDay(), m: n.getHours() * 60 + n.getMinutes() } }
+  }
+  function hoursLine(h) {
+    if (!h) return null
+    var o = hm(h.open), c = hm(h.close), off = h.off || [], n = nowIn(h.tz || 'Asia/Gaza')
+    var isOff = function (d) { return off.indexOf(d) >= 0 }
+    if (!isOff(n.d) && n.m >= o && n.m < c) return { open: true, b: 'مفتوح هلّق', t: '· لحد الساعة ' + hourTxt(c) }
+    if (!isOff(n.d) && n.m < o) return { open: false, b: 'مسكّر هلّق', t: '· بنفتح اليوم ' + hourTxt(o) }
+    for (var i = 1; i <= 7; i++) {
+      var d = (n.d + i) % 7
+      if (!isOff(d)) return { open: false, b: isOff(n.d) ? 'مسكّر اليوم' : 'مسكّر هلّق', t: '· بنفتح ' + (i === 1 ? 'بكرا' : DAYS[d]) + ' ' + hourTxt(o) }
+    }
+    return { open: false, b: 'مسكّر', t: '' }
+  }
+
+  function tabNum(n) {
+    var d = String(n || '').replace(/[^\d+]/g, ''), mm = d.match(/^\+?(\d{3})(\d{2})(\d{3})(\d{4})$/)
+    var s = mm ? '+' + mm[1] + ' ' + mm[2] + ' ' + mm[3] + ' ' + mm[4] : d
+    return s.split('').map(function (c) { return c === ' ' ? '<i class=sp></i>' : '<i class=dg>' + esc(c) + '</i>' }).join('')
+  }
+  function waLink(num, text) { return 'https://wa.me/' + String(num || '').replace(/\D/g, '') + (text ? '?text=' + encodeURIComponent(text) : '') }
+  function visitsTxt(n) { return n === 1 ? 'زيارة وحدة' : n === 2 ? 'زيارتين' : n <= 10 ? n + ' زيارات' : n + ' زيارة' }
+  function dateTxt(s) { if (!s) return ''; var a = s.split('-'); return (+a[2]) + ' ' + MONTHS[(+a[1]) - 1] }
+
+  var THEMES = {
+    plum: 'linear-gradient(135deg,#2e0524,#530c40 55%,#b4255a)',
+    fire: 'linear-gradient(135deg,#7a1f12,#c0442a 60%,#f2c33f)',
+    teal: 'linear-gradient(135deg,#0b3b3c,#127071 60%,#3fb8a8)',
+    navy: 'linear-gradient(135deg,#141a3a,#2b3a86 60%,#5d7ce0)',
+    gold: 'linear-gradient(135deg,#7a5410,#b8870f 55%,#f2c33f)',
+    rose: 'linear-gradient(135deg,#7a1240,#d14d7d 60%,#f5a3bf)'
+  }
+
+  function header(L) {
+    var logo = L.logo ? '<img src="' + esc(L.logo) + '" alt="">' : ''
+    var h = hoursLine(L.hours)
+    var ob = h ? '<div class="ob' + (h.open ? '' : ' cl') + '"><span class=dot></span><b>' + h.b + '</b><span class=obt>' + h.t + '</span>' +
+      (L.map ? '<a class=map href="' + esc(L.map) + '" target=_blank rel=noopener>' + ic(PIN, 16) + '<span>الموقع</span></a>' : '') + '</div>' : ''
+    return '<div class=hd>' + logo + '<div><b>' + esc(L.name) + '</b><small>' + esc(L.sub || '') + '</small></div><span class=pill>بطاقة الولاء</span></div>' + ob + addHome()
+  }
+  function standalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone }
+  function addHome() {
+    if (standalone() || LS.get('osly_card_ah') === '1') return ''
+    var n = +(LS.get('osly_card_n') || 0)
+    if (n > 3) return ''
+    return '<div class=ah id=ah><i>' + ic('<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 8v6M9 11h6"/>', 20) + '</i><b>ضيف البطاقة لشاشتك</b><a class=go id=ahgo>إضافة</a><a class=x id=ahx>×</a></div>'
+  }
+  function contact(L) {
+    var wa = L.wa || []
+    var s = ''
+    if (wa.length) {
+      s += '<a class=wab href="' + waLink(wa[0]) + '" target=_blank rel=noopener>' + WA + '<span>راسلنا على واتساب</span></a>'
+      s += '<div class=nums>' + wa.slice(0, 2).map(function (n) { return '<a href="' + waLink(n) + '" target=_blank rel=noopener>' + tabNum(n) + '</a>' }).join('') + '</div>'
+    }
+    if (L.address) s += '<div class=adr>' + ic(PIN, 16) + '<span>' + esc(L.address) + '</span></div>'
+    return s
+  }
+  function ads(L) {
+    var list = (L.ads || []).filter(function (a) { return a && (a.title || a.image) })
+    if (!list.length) return ''
+    var one = list.length === 1
+    var cards = list.map(function (a) {
+      if (a.image) {
+        return '<div class="ad img' + (one ? ' one' : '') + '"><img src="' + esc(a.image) + '" alt="">' +
+          (a.title ? '<div class=cap><b>' + esc(a.title) + '</b>' + (a.sub ? '<small>' + esc(a.sub) + '</small>' : '') + '</div>' : '') + '</div>'
+      }
+      return '<div class="ad' + (one ? ' one' : '') + '" style="background:' + (THEMES[a.theme] || THEMES.plum) + '">' +
+        (a.tag ? '<div class=adt>' + esc(a.tag) + '</div>' : '') + '<b>' + esc(a.title) + '</b>' +
+        (a.sub ? '<small>' + esc(a.sub) + '</small>' : '') + (a.price ? '<div class=adp>' + esc(a.price) + '</div>' : '') +
+        (a.emoji ? '<div class=ade>' + esc(a.emoji) + '</div>' : '') + '</div>'
+    }).join('')
+    var dots = one ? '' : '<div class=addots id=dots>' + list.map(function (_, i) { return '<i' + (i ? '' : ' class=on') + '></i>' }).join('') + '</div>'
+    return '<div class=adsec><div class=adh><b>عروض وأخبار المختبر</b>' + (one ? '' : '<span>اسحب ←</span>') + '</div><div class=ads id=ads>' + cards + '</div>' + dots + '</div>'
+  }
+  function ring(bal, thr, done) {
+    var R = 80, C = 2 * Math.PI * R, k = Math.min(bal, thr), f = thr ? k / thr : 0
+    var dots = ''
+    for (var i = 1; i < thr && thr <= 12; i++) {
+      if (i > k) break
+      var a = -Math.PI / 2 + 2 * Math.PI * i / thr
+      dots += '<circle cx="' + (100 + R * Math.cos(a)).toFixed(1) + '" cy="' + (100 + R * Math.sin(a)).toFixed(1) + '" r="3" fill="#fff"/>'
+    }
+    var knob = ''
+    if (k > 0 && !done) {
+      var b = -Math.PI / 2 + 2 * Math.PI * f
+      knob = '<circle cx="' + (100 + R * Math.cos(b)).toFixed(1) + '" cy="' + (100 + R * Math.sin(b)).toFixed(1) + '" r="10" fill="#fff" stroke="#f2c33f" stroke-width="4" class=knob style="opacity:0;transition:opacity .4s 1.1s"/>'
+    }
+    return '<div class=ring><svg viewBox="0 0 200 200"><defs><linearGradient id=gr x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#f2c33f"/><stop offset=".5" stop-color="#b4255a"/><stop offset=1 stop-color="#530c40"/></linearGradient></defs>' +
+      '<circle cx=100 cy=100 r=80 fill=none stroke="#f3ebf0" stroke-width=15 />' +
+      '<circle class=arc cx=100 cy=100 r=80 fill=none stroke="url(#gr)" stroke-width=15 stroke-linecap=round stroke-dasharray="0 ' + C + '" data-to="' + (f * C).toFixed(1) + ' ' + C + '" transform="rotate(-90 100 100)"' + (k ? '' : ' style="display:none"') + '/>' +
+      dots + knob + '</svg><div class=rin><b>' + k + '</b><span>من ' + visitsTxt(thr).replace(/^زيارة وحدة$/, 'زيارة') + '</span></div></div>'
+  }
+  function confetti() {
+    var c = document.createElement('div'); c.className = 'conf'
+    var col = ['#b4255a', '#f2c33f', '#530c40', '#7ee6b6', '#f08a5d']
+    for (var i = 0; i < 60; i++) {
+      var e = document.createElement('i')
+      e.style.left = (Math.random() * 100) + '%'
+      e.style.background = col[i % col.length]
+      e.style.width = (6 + Math.random() * 6) + 'px'; e.style.height = (9 + Math.random() * 8) + 'px'
+      e.style.animationDuration = (2.2 + Math.random() * 1.8) + 's'; e.style.animationDelay = (Math.random() * .8) + 's'
+      c.appendChild(e)
+    }
+    document.body.appendChild(c); setTimeout(function () { c.remove() }, 5200)
+  }
+
+  function render(L, P, note) {
+    var s = header(L)
+    if (P && P.state !== 'free' && P.state !== 'lost' && P.no) {
+      var thr = Math.max(1, +P.thr || +L.thr || 5), bal = Math.max(0, +P.bal || 0), done = bal >= thr
+      var unitAmt = P.mode === 'amount'
+      s += '<div class=hi><b>أهلًا' + (P.first ? ' ' + esc(P.first) : '') + ' 👋</b><small>' + esc(P.no) + '</small></div>'
+      if (unitAmt) {
+        s += ring(bal, thr, done).replace(/من [^<]+</, 'من ' + thr + ' نقطة<')
+      } else s += ring(bal, thr, done)
+      if (done) s += '<div class=rw><span>🎁</span><div><b>مبروك! ' + esc(L.reward || 'المكافأة') + ' جاهز</b><small>على فحصك الجاي — فرجي البطاقة بالمختبر</small></div></div>'
+      else s += '<div class=left>ضايلك <b>' + (unitAmt ? (thr - bal) + ' نقطة' : visitsTxt(thr - bal)) + '</b> على <em>' + esc(L.reward || 'المكافأة') + '</em></div>'
+      var wa0 = (L.wa || [])[0]
+      s += '<div class=qa>' +
+        (wa0 ? '<a href="' + waLink(wa0, 'مرحبا، أنا ' + (P.first || '') + ' (بطاقة ' + P.no + '). بدي أسأل عن فحص: ') + '" target=_blank rel=noopener>' + ic(ASK) + '<span>اسأل عن فحص</span></a>' : '') +
+        '<a class=rf id=share>' + ic(GIFT) + '<span>عرّف صاحبك</span></a></div>'
+      var meta = []
+      if (P.last) meta.push('آخر زيارة ' + dateTxt(P.last))
+      if (P.total) meta.push('كل زياراتك ' + P.total)
+      if (meta.length) s += '<div class=meta>' + meta.join(' · ') + '</div>'
+      if (note) s += '<div class=off>' + note + '</div>'
+      s += ads(L) + contact(L)
+      $app.innerHTML = s
+      requestAnimationFrame(function () { setTimeout(function () {
+        var a = $app.querySelector('.arc'); if (a) a.setAttribute('stroke-dasharray', a.getAttribute('data-to'))
+        var k = $app.querySelector('.knob'); if (k) k.style.opacity = 1
+      }, 60) })
+      if (done && !note && !window.__cf) { window.__cf = 1; setTimeout(confetti, 700) }
+    } else {
+      var lost = P && P.state === 'lost'
+      s += '<div class=emp><div class=eic>' + ic(GIFT, 44) + '</div>' +
+        (lost
+          ? '<b>هاي البطاقة انلغت</b><p>استبدلناها ببطاقة جديدة — صوّر الرمز اللي على بطاقتك الجديدة.</p>'
+          : '<b>البطاقة لسا مش مفعّلة</b><p>اطلب من المختبر يربطها باسمك بزيارتك الجاية — بتاخد ثواني، وزياراتك القديمة كلها بتنحسب.</p>') +
+        (P && P.no ? '<div class=cn>' + esc(P.no) + '</div>' : '') + '</div>'
+      s += ads(L) + contact(L)
+      $app.innerHTML = s
+    }
+    wire(L, P)
+  }
+
+  function wire(L, P) {
+    var ah = document.getElementById('ah')
+    if (ah) {
+      document.getElementById('ahx').onclick = function () { LS.set('osly_card_ah', '1'); ah.remove() }
+      document.getElementById('ahgo').onclick = function () { LS.set('osly_card_ah', '1'); howToAdd(); ah.remove() }
+    }
+    var sh = document.getElementById('share')
+    if (sh) sh.onclick = function () {
+      var txt = 'جرّب ' + (L.name || 'المختبر') + (L.address ? ' — ' + L.address : '') + (L.wa && L.wa[0] ? '\nواتساب: ' + L.wa[0] : '') + (L.map ? '\nالموقع: ' + L.map : '')
+      var data = { title: L.name || '', text: txt }
+      if (L.share) data.url = L.share
+      if (navigator.share) navigator.share(data).catch(function () {})
+      else location.href = 'https://wa.me/?text=' + encodeURIComponent(txt + (L.share ? '\n' + L.share : ''))
+    }
+    var ads = document.getElementById('ads'), dots = document.getElementById('dots')
+    if (ads && dots) ads.addEventListener('scroll', function () {
+      var kids = ads.children, best = 0, bd = 1e9, mid = ads.getBoundingClientRect().left + ads.clientWidth / 2
+      for (var i = 0; i < kids.length; i++) { var r = kids[i].getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i } }
+      for (var j = 0; j < dots.children.length; j++) dots.children[j].className = j === best ? 'on' : ''
+    }, { passive: true })
+  }
+  function howToAdd() {
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent)
+    var d = document.createElement('div'); d.className = 'sheet'
+    d.innerHTML = '<div><b>ضيف البطاقة لشاشتك الرئيسية</b><ol>' + (ios
+      ? '<li>اكبس زر المشاركة <b style="display:inline">⎋</b> تحت بالمتصفّح</li><li>اختار «إضافة إلى الشاشة الرئيسية»</li><li>اكبس «إضافة»</li>'
+      : '<li>اكبس الثلاث نقاط <b style="display:inline">⋮</b> فوق بالمتصفّح</li><li>اختار «إضافة إلى الشاشة الرئيسية»</li><li>اكبس «إضافة»</li>') +
+      '</ol><a class=btn id=shok>تمام</a></div>'
+    document.body.appendChild(d)
+    d.onclick = function (e) { if (e.target === d || e.target.id === 'shok') d.remove() }
+  }
+
+  function fail(msg) {
+    $app.innerHTML = '<div class=emp style="margin-top:80px"><div class=eic>' + ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/>', 40) + '</div><b>' + msg + '</b><a class=btn onclick="location.reload()">جرّب مرّة ثانية</a></div>'
+  }
+
+  async function main() {
+    if (!m) return fail('صوّر الرمز اللي على بطاقتك')
+    LS.set('osly_card_n', String(+(LS.get('osly_card_n') || 0) + 1))
+    var labKey = m[1], token = m[2], cacheKey = 'osly_card_c_' + token
+    var cached = null
+    try { cached = JSON.parse(LS.get(cacheKey) || 'null') } catch (e) {}
+    if (cached && cached.L) render(cached.L, cached.P, '')
+    try {
+      var r = await Promise.all([getDoc('lc-cfg-' + labKey), getDoc('lc-' + token)])
+      var L = r[0], P = r[1]
+      if (!L) return cached ? null : fail('ما لقينا بيانات المختبر')
+      var changed = !cached || JSON.stringify(cached) !== JSON.stringify({ L: L, P: P })
+      LS.set(cacheKey, JSON.stringify({ L: L, P: P }))
+      if (changed) render(L, P, '')
+      document.title = 'بطاقة الولاء — ' + (L.name || '')
+    } catch (e) {
+      if (cached && cached.L) render(cached.L, cached.P, 'ما في نت — هاي آخر نسخة محفوظة')
+      else fail('ما قدرنا نجيب البطاقة — تأكّد من النت')
+    }
+  }
+  window.addEventListener('hashchange', function () { location.reload() })
+  main()
+})()
+</script>
+</body>
+</html>
