@@ -175,6 +175,12 @@ a{color:inherit;text-decoration:none;cursor:pointer}
     if (n > 3) return ''
     return '<div class=ah id=ah><i>' + ic('<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 8v6M9 11h6"/>', 20) + '</i><b>ضيف البطاقة لشاشتك</b><a class=go id=ahgo>إضافة</a><a class=x id=ahx>×</a></div>'
   }
+  // مختبرات عندها موقع فيه حسابات للمرضى: البطاقة بتنربط بالحساب
+  var SITES = { '5mbKts': 'https://alwateenlab.com/' }
+  function linkSite() {
+    var u = m && SITES[m[1]]
+    return u ? '<a class=wab style="background:#530c40;margin-top:14px" href="' + u + '?card=' + m[1] + '.' + m[2] + '"><span>اربطها بحسابي على موقع المختبر</span></a>' : ''
+  }
   function contact(L) {
     var wa = L.wa || []
     var s = ''
@@ -254,7 +260,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}
       if (P.total) meta.push('كل زياراتك ' + P.total)
       if (meta.length) s += '<div class=meta>' + meta.join(' · ') + '</div>'
       if (note) s += '<div class=off>' + note + '</div>'
-      s += ads(L) + contact(L)
+      s += linkSite() + ads(L) + contact(L)
       $app.innerHTML = s
       requestAnimationFrame(function () { setTimeout(function () {
         var a = $app.querySelector('.arc'); if (a) a.setAttribute('stroke-dasharray', a.getAttribute('data-to'))
